@@ -1,0 +1,264 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  BLOOD_BANK
+  HOSPITAL
+  DONOR
+  REQUESTER
+}
+
+enum AccountStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum BloodGroup {
+  A_POS
+  A_NEG
+  B_POS
+  B_NEG
+  AB_POS
+  AB_NEG
+  O_POS
+  O_NEG
+}
+
+enum VerificationStatus {
+  UNVERIFIED
+  TESTED_PASS
+  TESTED_FAIL
+}
+
+enum RequestTargetType {
+  BLOOD_BANK
+  DONOR
+}
+
+enum RequestStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  FULFILLED
+  CANCELLED
+}
+
+enum Urgency {
+  NORMAL
+  URGENT
+  CRITICAL
+}
+
+model User {
+  id           String        @id @default(cuid())
+  email        String        @unique
+  passwordHash String        @map("password_hash")
+  role         Role
+  status       AccountStatus @default(PENDING)
+  phone        String?
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+
+  bloodBankProfile BloodBank?
+  hospitalProfile  Hospital?
+  donorProfile     Donor?
+  requesterProfile Requester?
+
+  sentRequests     BloodRequest[] @relation("SentRequests")
+  receivedRequests BloodRequest[] @relation("ReceivedRequests")
+  notifications    Notification[]
+
+  @@index([role, status])
+  @@map("users")
+}
+
+model BloodBank {
+  id        String   @id @default(cuid())
+  userId    String   @unique @map("user_id")
+  name      String
+  licenseNo String   @unique @map("license_no")
+  address   String
+  area      String
+  city      String
+  lat       Float
+  lng       Float
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user               User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stock              BloodStock[]
+  verifiedDonors     Donor[]       @relation("VerifiedByBank")
+  donations          Donation[]
+  issuedCertificates Certificate[]
+
+  @@index([city, area])
+  @@map("blood_banks")
+}
+
+model Hospital {
+  id             String   @id @default(cuid())
+  userId         String   @unique @map("user_id")
+  name           String
+  registrationNo String   @unique @map("registration_no")
+  address        String
+  area           String
+  city           String
+  lat            Float
+  lng            Float
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([city, area])
+  @@map("hospitals")
+}
+
+model Donor {
+  id                 String             @id @default(cuid())
+  userId             String             @unique @map("user_id")
+  fullName           String             @map("full_name")
+  bloodGroup         BloodGroup         @map("blood_group")
+  dob                DateTime?
+  weightKg           Float?             @map("weight_kg")
+  isAvailable        Boolean            @default(true) @map("is_available")
+  verificationStatus VerificationStatus @default(UNVERIFIED) @map("verification_status")
+  verifiedByBankId   String?            @map("verified_by_bank_id")
+  verificationNotes  String?            @map("verification_notes")
+  verifiedAt         DateTime?          @map("verified_at")
+  area               String
+  city               String
+  lat                Float?
+  lng                Float?
+  lastDonationDate   DateTime?          @map("last_donation_date")
+  createdAt          DateTime           @default(now()) @map("created_at")
+  updatedAt          DateTime           @updatedAt @map("updated_at")
+
+  user           User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  verifiedByBank BloodBank? @relation("VerifiedByBank", fields: [verifiedByBankId], references: [id], onDelete: SetNull)
+  donations      Donation[]
+
+  @@index([bloodGroup, isAvailable, verificationStatus])
+  @@index([city, area])
+  @@index([verifiedByBankId])
+  @@map("donors")
+}
+
+model Requester {
+  id        String   @id @default(cuid())
+  userId    String   @unique @map("user_id")
+  fullName  String   @map("full_name")
+  area      String
+  city      String
+  lat       Float?
+  lng       Float?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([city, area])
+  @@map("requesters")
+}
+
+model BloodStock {
+  id             String     @id @default(cuid())
+  bloodBankId    String     @map("blood_bank_id")
+  bloodGroup     BloodGroup @map("blood_group")
+  unitsAvailable Int        @default(0) @map("units_available")
+  updatedAt      DateTime   @updatedAt @map("updated_at")
+
+  bloodBank BloodBank @relation(fields: [bloodBankId], references: [id], onDelete: Cascade)
+
+  @@unique([bloodBankId, bloodGroup])
+  @@map("blood_stock")
+}
+
+model BloodRequest {
+  id              String            @id @default(cuid())
+  requesterUserId String            @map("requester_user_id")
+  requesterRole   Role              @map("requester_role")
+  targetType      RequestTargetType @map("target_type")
+  targetUserId    String?           @map("target_user_id")
+  bloodGroup      BloodGroup        @map("blood_group")
+  units           Int               @default(1)
+  urgency         Urgency           @default(NORMAL)
+  area            String
+  city            String
+  notes           String?
+  status          RequestStatus     @default(PENDING)
+  shareContact    Boolean           @default(false) @map("share_contact")
+  responseNotes   String?           @map("response_notes")
+  createdAt       DateTime          @default(now()) @map("created_at")
+  updatedAt       DateTime          @updatedAt @map("updated_at")
+
+  requesterUser User      @relation("SentRequests", fields: [requesterUserId], references: [id], onDelete: Cascade)
+  targetUser    User?     @relation("ReceivedRequests", fields: [targetUserId], references: [id], onDelete: SetNull)
+  donation      Donation?
+  notifications Notification[]
+
+  @@index([status, bloodGroup])
+  @@index([targetUserId, status])
+  @@index([requesterUserId])
+  @@map("blood_requests")
+}
+
+model Donation {
+  id          String     @id @default(cuid())
+  donorId     String     @map("donor_id")
+  bloodBankId String     @map("blood_bank_id")
+  requestId   String?    @unique @map("request_id")
+  bloodGroup  BloodGroup @map("blood_group")
+  units       Int        @default(1)
+  donatedAt   DateTime   @default(now()) @map("donated_at")
+  remarks     String?
+
+  donor       Donor         @relation(fields: [donorId], references: [id], onDelete: Cascade)
+  bloodBank   BloodBank     @relation(fields: [bloodBankId], references: [id], onDelete: Cascade)
+  request     BloodRequest? @relation(fields: [requestId], references: [id], onDelete: SetNull)
+  certificate Certificate?
+
+  @@index([donorId])
+  @@index([bloodBankId])
+  @@map("donations")
+}
+
+model Certificate {
+  id              String   @id @default(cuid())
+  donationId      String   @unique @map("donation_id")
+  certificateCode String   @unique @map("certificate_code")
+  issuedByBankId  String   @map("issued_by_bank_id")
+  issuedAt        DateTime @default(now()) @map("issued_at")
+
+  donation     Donation  @relation(fields: [donationId], references: [id], onDelete: Cascade)
+  issuedByBank BloodBank @relation(fields: [issuedByBankId], references: [id], onDelete: Cascade)
+
+  @@index([issuedByBankId])
+  @@map("certificates")
+}
+
+model Notification {
+  id               String   @id @default(cuid())
+  userId           String   @map("user_id")
+  title            String
+  message          String
+  type             String
+  relatedRequestId String?  @map("related_request_id")
+  isRead           Boolean  @default(false) @map("is_read")
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  relatedRequest BloodRequest? @relation(fields: [relatedRequestId], references: [id], onDelete: SetNull)
+
+  @@index([userId, isRead])
+  @@index([relatedRequestId])
+  @@map("notifications")
+}

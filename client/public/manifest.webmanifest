@@ -1,0 +1,19 @@
+{
+  "name": "LifeLink — Blood Bank & Donation Network",
+  "short_name": "LifeLink",
+  "description": "Connect donors, blood banks, hospitals, and requesters in real time.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f8fafc",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
