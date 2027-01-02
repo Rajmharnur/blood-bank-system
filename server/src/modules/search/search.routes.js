@@ -18,8 +18,8 @@ router.get(
     const locationWhere = area
       ? {
           OR: [
-            { area: { contains: String(area), mode: 'insensitive' } },
-            { city: { contains: String(area), mode: 'insensitive' } },
+            { area: { contains: String(area) } },
+            { city: { contains: String(area) } },
           ],
         }
       : {};

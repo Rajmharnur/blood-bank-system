@@ -31,7 +31,7 @@ export function createApp() {
   }
 
   app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, service: 'blood-bank-api', timestamp: new Date().toISOString() });
+    res.json({ ok: true, service: 'bloodconnect-api', timestamp: new Date().toISOString() });
   });
 
   app.use('/api/auth', authRoutes);

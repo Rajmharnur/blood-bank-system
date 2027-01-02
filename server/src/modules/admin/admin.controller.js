@@ -49,11 +49,11 @@ export async function listUsers(req, res) {
   if (search) {
     const q = String(search).trim();
     where.OR = [
-      { email: { contains: q, mode: 'insensitive' } },
-      { bloodBankProfile: { name: { contains: q, mode: 'insensitive' } } },
-      { hospitalProfile: { name: { contains: q, mode: 'insensitive' } } },
-      { donorProfile: { fullName: { contains: q, mode: 'insensitive' } } },
-      { requesterProfile: { fullName: { contains: q, mode: 'insensitive' } } },
+      { email: { contains: q } },
+      { bloodBankProfile: { name: { contains: q } } },
+      { hospitalProfile: { name: { contains: q } } },
+      { donorProfile: { fullName: { contains: q } } },
+      { requesterProfile: { fullName: { contains: q } } },
     ];
   }
 

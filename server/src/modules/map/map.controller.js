@@ -12,8 +12,8 @@ export async function getNearbyLocations(req, res) {
   const areaFilter = area
     ? {
         OR: [
-          { area: { contains: String(area), mode: 'insensitive' } },
-          { city: { contains: String(area), mode: 'insensitive' } },
+          { area: { contains: String(area) } },
+          { city: { contains: String(area) } },
         ],
       }
     : {};

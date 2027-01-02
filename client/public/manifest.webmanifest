@@ -1,13 +1,13 @@
 {
-  "name": "LifeLink — Blood Bank & Donation Network",
-  "short_name": "LifeLink",
-  "description": "Connect donors, blood banks, hospitals, and requesters in real time.",
+  "name": "Bloodconnect | Online blood donation management system",
+  "short_name": "Bloodconnect",
+  "description": "Online blood donation management system connecting donors, blood banks, hospitals, and requesters.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f8fafc",
-  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
+  "theme_color": "#b5233a",
   "icons": [
     {
       "src": "/icon.svg",

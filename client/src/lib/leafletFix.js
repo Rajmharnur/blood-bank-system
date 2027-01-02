@@ -32,6 +32,6 @@ export function createColoredPin(color) {
   });
 }
 
-export const bloodBankPin = createColoredPin('#b91c1c');
+export const bloodBankPin = createColoredPin('#b5233a');
 export const hospitalPin = createColoredPin('#0369a1');
 export const userPin = createColoredPin('#0f766e');

@@ -1,7 +1,8 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { Droplets, LogOut } from 'lucide-react';
+import { LogOut } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { ROLES } from '../lib/constants';
+import { BrandLogo } from './BrandLogo';
 import { NotificationBell } from './NotificationBell';
 
 export function DashboardLayout({ title, subtitle, children }) {
@@ -23,19 +24,16 @@ export function DashboardLayout({ title, subtitle, children }) {
   }
 
   return (
-    <div className="min-h-app bg-slate-50">
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 pt-[env(safe-area-inset-top,0px)] backdrop-blur">
+    <div className="min-h-app bg-[#fafafa]">
+      <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/95 pt-[env(safe-area-inset-top,0px)] backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-[max(1rem,env(safe-area-inset-left,0px))] sm:px-6">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-            <Link to="/" className="flex shrink-0 items-center gap-2 font-semibold text-slate-900">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-700 text-white">
-                <Droplets className="h-4 w-4" />
-              </span>
-              <span>LifeLink</span>
+            <Link to="/" aria-label="Bloodconnect home">
+              <BrandLogo />
             </Link>
             {roleMeta && (
               <span
-                className={`truncate rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${roleMeta.badge}`}
+                className={`hidden truncate rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset sm:inline-flex ${roleMeta.badge}`}
               >
                 {roleMeta.label} Portal
               </span>
@@ -50,7 +48,7 @@ export function DashboardLayout({ title, subtitle, children }) {
             </div>
             <button
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 sm:px-3"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 sm:px-3"
               aria-label="Sign out"
             >
               <LogOut className="h-4 w-4" />
@@ -62,7 +60,9 @@ export function DashboardLayout({ title, subtitle, children }) {
 
       <main className="mx-auto max-w-7xl px-[max(1rem,env(safe-area-inset-left,0px))] pt-6 pb-[calc(2rem+env(safe-area-inset-bottom,0px))] sm:px-6 sm:pt-8">
         <div className="mb-6">
-          <h1 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">{title}</h1>
+          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            {title}
+          </h1>
           {subtitle && <p className="mt-1 text-sm text-slate-600">{subtitle}</p>}
         </div>
         {children}

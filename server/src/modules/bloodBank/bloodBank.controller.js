@@ -73,8 +73,8 @@ export async function listDonors(req, res) {
   if (onlyAvailable === 'true') where.isAvailable = true;
   if (area) {
     where.OR = [
-      { area: { contains: String(area), mode: 'insensitive' } },
-      { city: { contains: String(area), mode: 'insensitive' } },
+      { area: { contains: String(area) } },
+      { city: { contains: String(area) } },
     ];
   }
 

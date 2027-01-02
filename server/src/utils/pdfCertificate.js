@@ -37,7 +37,7 @@ export function streamDonationCertificate(res, data) {
   doc
     .rect(24, 24, width - 48, height - 48)
     .lineWidth(3)
-    .stroke('#B91C1C');
+    .stroke('#B5233A');
 
   doc
     .rect(34, 34, width - 68, height - 68)
@@ -46,10 +46,10 @@ export function streamDonationCertificate(res, data) {
 
   // Header
   doc
-    .fillColor('#B91C1C')
+    .fillColor('#B5233A')
     .fontSize(13)
     .font('Helvetica-Bold')
-    .text('LIFELINK BLOOD BANK NETWORK', 0, 74, { align: 'center' });
+    .text('BLOODCONNECT | ONLINE BLOOD DONATION MANAGEMENT SYSTEM', 0, 74, { align: 'center' });
 
   doc
     .fillColor('#111827')
@@ -65,7 +65,7 @@ export function streamDonationCertificate(res, data) {
 
   // Donor name
   doc
-    .fillColor('#B91C1C')
+    .fillColor('#B5233A')
     .fontSize(30)
     .font('Helvetica-Bold')
     .text(donorName, 0, 210, { align: 'center' });
@@ -141,7 +141,7 @@ export function streamDonationCertificate(res, data) {
     .fontSize(9)
     .font('Helvetica')
     .text(
-      'Generated electronically by LifeLink Blood Bank & Donation Management System.',
+      'Generated electronically by Bloodconnect | Online blood donation management system.',
       0,
       height - 56,
       { align: 'center' }

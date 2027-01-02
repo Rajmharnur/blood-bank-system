@@ -4,5 +4,5 @@ import { createApp } from './app.js';
 const app = createApp();
 
 app.listen(env.port, () => {
-  console.log(`Blood Bank API running on http://localhost:${env.port}`);
+  console.log(`Bloodconnect API running on http://localhost:${env.port}`);
 });

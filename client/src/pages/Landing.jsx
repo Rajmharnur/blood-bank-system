@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  ArrowRight,
   Building2,
   Droplets,
   HeartHandshake,
   Search,
   ShieldCheck,
-  ArrowRight,
-  MapPin,
 } from 'lucide-react';
 import { ROLES } from '../lib/constants';
 import { api } from '../api/client';
 import { NearbyMap } from '../components/NearbyMap';
+import { TopNavbar } from '../components/BrandLogo';
 
 const ROLE_ICONS = {
   DONOR: HeartHandshake,
@@ -29,96 +29,101 @@ export function Landing() {
       .get('/map/nearby')
       .then((res) => setMapData(res.data))
       .catch(() => {
-        // Fallback silently when API/DB isn't booted yet
+        // Keep UI graceful if DB isn't started yet
       });
   }, []);
 
   return (
-    <div className="min-h-app bg-slate-50">
-      <header className="border-b border-slate-200 bg-white pt-[env(safe-area-inset-top,0px)]">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-[max(1rem,env(safe-area-inset-left,0px))] sm:px-6">
-          <div className="flex shrink-0 items-center gap-2 font-semibold text-slate-900 sm:gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-red-700 text-white sm:h-9 sm:w-9">
-              <Droplets className="h-4 w-4 sm:h-5 sm:w-5" />
-            </span>
-            <span className="text-base tracking-tight sm:text-lg">LifeLink</span>
-          </div>
-          <div className="flex items-center gap-2 sm:gap-3">
+    <div className="min-h-app bg-white">
+      <TopNavbar />
+
+      {/* Editorial hero band */}
+      <section className="border-b border-slate-100 bg-gradient-to-br from-[#b5233a] to-[#8f1a2d] text-white">
+        <div className="mx-auto max-w-7xl px-[max(1rem,env(safe-area-inset-left,0px))] py-14 sm:px-6 sm:py-20">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-rose-100/90">
+            Online Blood Donation Management System
+          </p>
+          <h1 className="font-display mt-3 max-w-2xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl">
+            One donation can save up to <em className="font-semibold italic">three lives.</em>
+          </h1>
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-rose-100/90 sm:text-base">
+            Bloodconnect unites verified donors, blood banks, hospitals, and requesters on a single
+            platform with live Leaflet mapping, privacy-gated requests, and instant PDF donation
+            certificates.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
             <Link
               to="/register/donor"
-              className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 sm:px-3 sm:text-sm"
+              className="rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#b5233a] transition hover:bg-rose-50"
             >
-              Become a Donor
+              Become a donor
             </Link>
             <Link
               to="/register/requester"
-              className="rounded-lg bg-red-700 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-red-800 sm:px-3.5 sm:text-sm"
+              className="rounded-lg border border-white/40 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
             >
-              Request Blood
+              Request blood
             </Link>
           </div>
         </div>
-      </header>
+      </section>
 
-      <main className="mx-auto max-w-7xl px-[max(1rem,env(safe-area-inset-left,0px))] pt-10 pb-[calc(3rem+env(safe-area-inset-bottom,0px))] sm:px-6 sm:pt-12">
-        <div className="max-w-2xl">
-          <p className="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-200">
-            <MapPin className="h-3.5 w-3.5" />
-            Unified Blood Bank &amp; Donation Network
+      <main className="mx-auto max-w-7xl px-[max(1rem,env(safe-area-inset-left,0px))] pt-12 pb-[calc(3.5rem+env(safe-area-inset-bottom,0px))] sm:px-6">
+        <section>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#b5233a]">
+            Role Portals
           </p>
-          <h1 className="mt-4 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-            Connect donors, blood banks, and hospitals in real time.
-          </h1>
-          <p className="mt-4 text-base text-slate-600">
-            Choose your role portal below to manage blood stock, verify donors, coordinate urgent
-            requests, locate nearby centers on OpenStreetMap, and download PDF donation
-            certificates.
-          </p>
-        </div>
+          <h2 className="font-display mt-1.5 text-2xl font-bold text-slate-900 sm:text-3xl">
+            Sign in to your portal
+          </h2>
 
-        <section className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {Object.values(ROLES).map((role) => {
-            const Icon = ROLE_ICONS[role.key];
-            return (
-              <Link
-                key={role.key}
-                to={role.path}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-red-300 hover:shadow-md"
-              >
-                <div>
-                  <span
-                    className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ring-1 ring-inset ${role.badge}`}
-                  >
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <h2 className="mt-4 text-base font-semibold text-slate-900">{role.label}</h2>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                    {role.description}
-                  </p>
-                </div>
-                <div className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-red-700">
-                  Open login
-                  <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
-                </div>
-              </Link>
-            );
-          })}
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {Object.values(ROLES).map((role) => {
+              const Icon = ROLE_ICONS[role.key];
+              return (
+                <Link
+                  key={role.key}
+                  to={role.path}
+                  className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-red-300 hover:shadow-md"
+                >
+                  <div>
+                    <span
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ring-1 ring-inset ${role.badge}`}
+                    >
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <h3 className="mt-4 text-base font-semibold text-slate-900">{role.label}</h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                      {role.description}
+                    </p>
+                  </div>
+                  <div className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-[#b5233a]">
+                    Open login
+                    <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
         </section>
 
-        <section className="mt-12">
-          <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <section id="find-blood" className="mt-14 scroll-mt-20">
+          <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="text-lg font-semibold text-slate-900">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#b5233a]">
+                Find Blood
+              </p>
+              <h2 className="font-display mt-1 text-2xl font-bold text-slate-900">
                 Nearby Blood Banks &amp; Hospitals
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="mt-0.5 text-xs text-slate-500">
                 Live Leaflet map powered by OpenStreetMap — red pins are blood banks, blue pins are
                 hospitals.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600">
               <span className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-red-700" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#b5233a]" />
                 Blood Banks ({mapData.bloodBanks.length})
               </span>
               <span className="flex items-center gap-1.5">
@@ -130,7 +135,7 @@ export function Landing() {
           <NearbyMap
             bloodBanks={mapData.bloodBanks}
             hospitals={mapData.hospitals}
-            height="360px"
+            height="380px"
           />
         </section>
       </main>

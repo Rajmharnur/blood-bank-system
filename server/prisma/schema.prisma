@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
@@ -132,7 +132,7 @@ model Donor {
   isAvailable        Boolean            @default(true) @map("is_available")
   verificationStatus VerificationStatus @default(UNVERIFIED) @map("verification_status")
   verifiedByBankId   String?            @map("verified_by_bank_id")
-  verificationNotes  String?            @map("verification_notes")
+  verificationNotes  String?            @db.Text @map("verification_notes")
   verifiedAt         DateTime?          @map("verified_at")
   area               String
   city               String
@@ -193,10 +193,10 @@ model BloodRequest {
   urgency         Urgency           @default(NORMAL)
   area            String
   city            String
-  notes           String?
+  notes           String?           @db.Text
   status          RequestStatus     @default(PENDING)
   shareContact    Boolean           @default(false) @map("share_contact")
-  responseNotes   String?           @map("response_notes")
+  responseNotes   String?           @db.Text @map("response_notes")
   createdAt       DateTime          @default(now()) @map("created_at")
   updatedAt       DateTime          @updatedAt @map("updated_at")
 
@@ -219,7 +219,7 @@ model Donation {
   bloodGroup  BloodGroup @map("blood_group")
   units       Int        @default(1)
   donatedAt   DateTime   @default(now()) @map("donated_at")
-  remarks     String?
+  remarks     String?    @db.Text
 
   donor       Donor         @relation(fields: [donorId], references: [id], onDelete: Cascade)
   bloodBank   BloodBank     @relation(fields: [bloodBankId], references: [id], onDelete: Cascade)
@@ -249,7 +249,7 @@ model Notification {
   id               String   @id @default(cuid())
   userId           String   @map("user_id")
   title            String
-  message          String
+  message          String   @db.Text
   type             String
   relatedRequestId String?  @map("related_request_id")
   isRead           Boolean  @default(false) @map("is_read")

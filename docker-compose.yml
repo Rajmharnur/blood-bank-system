@@ -1,21 +1,20 @@
 services:
-  postgres:
-    image: postgres:16-alpine
-    container_name: blood-bank-postgres
+  mysql:
+    image: mysql:8.0
+    container_name: bloodconnect-mysql
     restart: unless-stopped
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgrespassword
-      POSTGRES_DB: blood_bank_db
+      MYSQL_ROOT_PASSWORD: mysqlpassword
+      MYSQL_DATABASE: bloodconnect
     ports:
-      - "5432:5432"
+      - "3306:3306"
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - mysqldata:/var/lib/mysql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d blood_bank_db"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pmysqlpassword"]
       interval: 5s
       timeout: 5s
       retries: 10
 
 volumes:
-  pgdata:
+  mysqldata:

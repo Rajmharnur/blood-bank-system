@@ -1,6 +1,6 @@
-# Blood Bank Management System — Architecture Spec
+# Bloodconnect | Online blood donation management system — Architecture Spec
 
-Stack: **React (Vite) + Tailwind CSS + Leaflet (OpenStreetMap) + Node.js/Express + PostgreSQL (Prisma) + JWT RBAC + PDFKit**
+Stack: **React (Vite) + Tailwind CSS + Leaflet (OpenStreetMap) + Node.js/Express + MySQL (Prisma) + JWT RBAC + PDFKit**
 
 ## Roles & Status Gates
 1. `ADMIN` — Pre-seeded. Creates Hospital and Blood Bank accounts, approves/rejects registrations, manages all users, monitors stock and requests.
@@ -16,7 +16,7 @@ Stack: **React (Vite) + Tailwind CSS + Leaflet (OpenStreetMap) + Node.js/Express
 - Blood bank `/api/auth/login` verifies `expectedRole` so accounts cannot sign in through the wrong role portal.
 
 ## Roadmap
-- **Phase 1 (Current):** Monorepo scaffold, Docker Compose Postgres, 10-table Prisma schema, seed data for all 5 roles, JWT RBAC middleware, Auth API, Admin API, Map API, PDFKit certificate streaming utility & route, React Vite + Tailwind + Leaflet UI with 5 login portals, Donor/Requester registration with map picker, and Admin dashboard.
+- **Phase 1:** Monorepo scaffold, Docker Compose MySQL 8.0, 10-table Prisma schema, seed data for all 5 roles, JWT RBAC middleware, Auth API, Admin API, Map API, PDFKit certificate streaming utility & route, React Vite + Tailwind + Leaflet UI with 5 login portals, Donor/Requester registration with map picker, and Admin dashboard.
 - **Phase 2:** Blood bank stock CRUD, profile/location editor, donor verification workflow, donation logging + certificate allocation UI.
 - **Phase 3:** Full request workflows (Hospital → Blood Bank, Blood Bank → Donor, Requester → Donor/Blood, Donor → Donor/Blood Bank) with privacy gating & notifications bell.
 - **Phase 4:** Analytics charts, expiry batch tracking, email notifications (optional), automated tests & browser QA across all 5 roles.
